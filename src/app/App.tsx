@@ -8,7 +8,9 @@ import { UserPage } from './screens/userPage';
 import { HomeNavbar } from './components/headers/HomeNavber';
 import { OtherNavbar } from './components/headers/OtherNavber';
 import { Footer } from './components/footer';
+import { HelpPage } from './screens/helpPage';
 import '../css/app.css';
+import '../css/navbar.css';
 
 function App() {
   const location = useLocation();
@@ -25,6 +27,9 @@ function App() {
         </Route>
         <Route path="/member-page">
           <UserPage />
+        </Route>
+        <Route path="/help">
+          <HelpPage />
         </Route>
         <Route path="/">
           <HomePage />
