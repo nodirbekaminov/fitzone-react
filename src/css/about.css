@@ -1,0 +1,131 @@
+.about-page {
+  min-height: 70vh;
+  padding: 64px 0 88px;
+  background: #f4f6f8;
+}
+
+.about-page__hero {
+  max-width: 760px;
+  padding: 48px;
+  border: 1px solid #e1e5e8;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff 0%, #f7faef 100%);
+}
+
+.about-page__eyebrow.MuiTypography-root {
+  color: #799a2e;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+.about-page__title.MuiTypography-root {
+  max-width: 650px;
+  margin-top: 14px;
+  color: #20252c;
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 900;
+  line-height: 1.04;
+}
+
+.about-page__intro.MuiTypography-root {
+  max-width: 620px;
+  margin-top: 18px;
+  color: #69717b;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.about-page__action.MuiButton-root {
+  margin-top: 24px;
+  border-radius: 8px;
+  background: #c4f156;
+  color: #171a1d;
+  font-size: 13px;
+  font-weight: 850;
+  text-transform: none;
+}
+
+.about-page__action.MuiButton-root:hover {
+  background: #d5ff79;
+}
+
+.about-page__categories {
+  margin-top: 56px;
+}
+
+.about-page__section-heading h2 {
+  margin: 8px 0 22px;
+  color: #20252c;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 850;
+}
+
+.about-page__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.about-page__card {
+  position: relative;
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  border: 1px solid #e1e5e8;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.about-page__card-index {
+  color: #8b9298;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.about-page__card-icon.MuiSvgIcon-root,
+.about-page__card-icon .MuiSvgIcon-root {
+  width: 42px;
+  height: 42px;
+  margin-top: 20px;
+  color: #799a2e;
+}
+
+.about-page__card h3 {
+  margin: 14px 0 6px;
+  color: #20252c;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.about-page__card p {
+  margin: 0;
+  color: #69717b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .about-page {
+    padding: 38px 0 60px;
+  }
+
+  .about-page__hero {
+    padding: 28px 22px;
+  }
+
+  .about-page__categories {
+    margin-top: 38px;
+  }
+
+  .about-page__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page__card {
+    min-height: 180px;
+  }
+}

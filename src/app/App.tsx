@@ -6,6 +6,8 @@ import UserPage from './screens/userPage';
 import Navigation from './components/headers/Navigation';
 import Footer from './components/footer';
 import HelpPage from './screens/helpPage';
+import AboutPage from './screens/aboutPage';
+import ContactPage from './screens/contactPage';
 import AuthenticationModal from './components/auth';
 import '../css/app.css';
 import '../css/navbar.css';
@@ -32,6 +34,12 @@ function App() {
         </Route>
         <Route path="/member-page">
           <UserPage />
+        </Route>
+        <Route exact path="/about">
+          <AboutPage />
+        </Route>
+        <Route exact path="/contact">
+          <ContactPage />
         </Route>
         <Route path="/help">
           <HelpPage />
