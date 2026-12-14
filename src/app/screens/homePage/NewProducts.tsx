@@ -105,8 +105,11 @@ export default function NewProducts() {
               New products could not be loaded. Please try again later.
             </Typography>
           ) : products.length === 0 ? (
-            <Typography className="new-products-message">
-              There are no new products to show yet.
+            <Typography
+              className="new-products-message fitzone-empty-state"
+              role="status"
+            >
+              No new sports products yet. Check back soon.
             </Typography>
           ) : (
             <CssVarsProvider>

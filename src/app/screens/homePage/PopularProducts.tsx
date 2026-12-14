@@ -96,8 +96,11 @@ export default function PopularProducts() {
               Popular products could not be loaded. Please try again later.
             </Typography>
           ) : products.length === 0 ? (
-            <Typography className="popular-products-message">
-              There are no popular products to show yet.
+            <Typography
+              className="popular-products-message fitzone-empty-state"
+              role="status"
+            >
+              No popular FitZone products yet. Check back soon.
             </Typography>
           ) : (
             <CssVarsProvider>

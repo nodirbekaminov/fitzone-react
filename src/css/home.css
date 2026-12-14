@@ -499,6 +499,32 @@
   text-align: center;
 }
 
+.fitzone-empty-state.MuiTypography-root {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 180px;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 1px dashed rgba(168, 121, 46, 0.45);
+  border-radius: 16px;
+  padding: 28px;
+  background: linear-gradient(135deg, #fff, #faf6ee);
+  color: #414850;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.fitzone-empty-state.MuiTypography-root::before {
+  width: 4px;
+  height: 36px;
+  flex: 0 0 4px;
+  border-radius: 4px;
+  background: #d7b686;
+  content: '';
+}
+
 @media (max-width: 1000px) {
   .new-products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
