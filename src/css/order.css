@@ -1,0 +1,235 @@
+.orders-page {
+  min-height: 70vh;
+  padding: 56px 0 88px;
+  background: #f4f6f8;
+}
+
+.orders-page__header {
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.orders-page__eyebrow.MuiTypography-root,
+.orders-account-card__eyebrow.MuiTypography-root {
+  color: #8eb632;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.orders-page__title.MuiTypography-root {
+  color: #20252c;
+  font-size: clamp(32px, 4.5vw, 48px);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.orders-page__description.MuiTypography-root {
+  color: #69717b;
+  font-size: 15px;
+}
+
+.orders-page__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 24px;
+}
+
+.orders-page__main {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e1e5e8;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(29, 37, 46, 0.05);
+}
+
+.orders-page__tab-bar {
+  border-bottom: 1px solid #e7eaed;
+  padding: 0 12px;
+}
+
+.orders-page__tab-bar .MuiTabs-indicator {
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #8eb632;
+}
+
+.orders-page__tab-bar .MuiTab-root {
+  min-height: 58px;
+  color: #69717b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.orders-page__tab-bar .MuiTab-root.Mui-selected {
+  color: #20252c;
+}
+
+.orders-page__tab-panel.MuiTabPanel-root {
+  min-height: 380px;
+  padding: 22px;
+}
+
+.orders-empty-state {
+  display: flex;
+  min-height: 336px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px dashed #d4dade;
+  border-radius: 14px;
+  padding: 30px;
+  background: #fbfcfc;
+  text-align: center;
+}
+
+.orders-empty-state > .MuiSvgIcon-root {
+  color: #8eb632;
+  font-size: 40px;
+}
+
+.orders-empty-state h2 {
+  margin: 0;
+  color: #20252c;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.orders-empty-state p {
+  max-width: 320px;
+  margin: 0;
+  color: #69717b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.orders-account-card {
+  display: flex;
+  min-height: 250px;
+  flex-direction: column;
+  gap: 18px;
+  border: 1px solid #e1e5e8;
+  border-radius: 16px;
+  padding: 22px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(29, 37, 46, 0.05);
+}
+
+.orders-account-card__member {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.orders-account-card__avatar,
+.orders-account-card__avatar-fallback {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.orders-account-card__avatar-fallback {
+  display: grid;
+  place-items: center;
+  background: #e8efda;
+  color: #526e22;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.orders-account-card__name.MuiTypography-root {
+  color: #20252c;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.orders-account-card__role.MuiTypography-root {
+  margin-top: 3px;
+  color: #69717b;
+  font-size: 12px;
+}
+
+.orders-account-card__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 1px solid #e7eaed;
+  padding-top: 16px;
+}
+
+.orders-account-card__fields > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.orders-account-card__fields span {
+  color: #89919a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.orders-account-card__fields strong {
+  overflow-wrap: anywhere;
+  color: #414850;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.orders-account-card__note.MuiTypography-root {
+  color: #69717b;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .orders-page__layout {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  .orders-page__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .orders-account-card {
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .orders-page {
+    padding: 36px 0 60px;
+  }
+
+  .orders-page__tab-bar {
+    padding: 0 4px;
+  }
+
+  .orders-page__tab-bar .MuiTab-root {
+    min-width: auto;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .orders-page__tab-panel.MuiTabPanel-root {
+    min-height: 320px;
+    padding: 14px;
+  }
+
+  .orders-empty-state {
+    min-height: 290px;
+    padding: 20px;
+  }
+}
