@@ -8,11 +8,18 @@ import ProcessOrders from './ProcessOrders';
 import FinishedOrders from './FinishedOrders';
 import { useAuth } from '../../context/AuthContext';
 import { getMediaUrl } from '../../../lib/media';
+import { OrderStatus } from '../../../lib/enums/order.enum';
 import '../../../css/order.css';
 
 export default function OrdersPage() {
   const [value, setValue] = useState('PAUSE');
+  const [refreshKey, setRefreshKey] = useState(0);
   const { member, loading } = useAuth();
+
+  const handleOrderUpdated = (nextStatus?: OrderStatus) => {
+    setRefreshKey((current) => current + 1);
+    if (nextStatus) setValue(nextStatus);
+  };
 
   return (
     <Box component="main" className="orders-page">
@@ -42,9 +49,15 @@ export default function OrdersPage() {
                   <Tab label="Finished" value="FINISH" />
                 </TabList>
               </Box>
-              <PausedOrders />
-              <ProcessOrders />
-              <FinishedOrders />
+              <PausedOrders
+                refreshKey={refreshKey}
+                onOrderUpdated={handleOrderUpdated}
+              />
+              <ProcessOrders
+                refreshKey={refreshKey}
+                onOrderUpdated={handleOrderUpdated}
+              />
+              <FinishedOrders refreshKey={refreshKey} />
             </TabContext>
           </Box>
 

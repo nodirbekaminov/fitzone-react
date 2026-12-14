@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { TaskAlt } from '@mui/icons-material';
 import {
   Alert,
   Box,
@@ -11,7 +12,7 @@ import {
 import TabPanel from '@mui/lab/TabPanel';
 import { Link as RouterLink } from 'react-router-dom';
 import { OrderStatus } from '../../../lib/enums/order.enum';
-import { Order } from '../../../lib/types/order';
+import { Order, OrderUpdateInput } from '../../../lib/types/order';
 import { useAuth } from '../../context/AuthContext';
 import OrderService from '../../services/OrderService';
 import { getProductImageUrl } from '../../services/ProductService';
@@ -31,12 +32,46 @@ const formatDate = (date: string) =>
     day: 'numeric',
   });
 
-export default function ProcessOrders() {
+interface ProcessOrdersProps {
+  refreshKey: number;
+  onOrderUpdated: (nextStatus?: OrderStatus) => void;
+}
+
+export default function ProcessOrders({
+  refreshKey,
+  onOrderUpdated,
+}: ProcessOrdersProps) {
   const { member, loading: authLoading } = useAuth();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [requestKey, setRequestKey] = useState(0);
+  const [pendingOrderId, setPendingOrderId] = useState('');
+  const [actionError, setActionError] = useState('');
+
+  const finishOrder = async (orderId: string) => {
+    if (!member || pendingOrderId) return;
+    if (!window.confirm('Mark this order as finished?')) return;
+
+    const input: OrderUpdateInput = {
+      orderId,
+      orderStatus: OrderStatus.FINISH,
+    };
+    setPendingOrderId(orderId);
+    setActionError('');
+    try {
+      await new OrderService().updateOrder(input);
+      onOrderUpdated(OrderStatus.FINISH);
+    } catch (requestError) {
+      setActionError(
+        requestError instanceof Error
+          ? requestError.message
+          : 'The order could not be updated. Please try again.'
+      );
+    } finally {
+      setPendingOrderId('');
+    }
+  };
 
   useEffect(() => {
     if (authLoading) return;
@@ -70,7 +105,7 @@ export default function ProcessOrders() {
       });
 
     return () => controller.abort();
-  }, [authLoading, member, requestKey]);
+  }, [authLoading, member, refreshKey, requestKey]);
 
   return (
     <TabPanel value="PROCESS" className="orders-page__tab-panel">
@@ -134,6 +169,7 @@ export default function ProcessOrders() {
         />
       ) : (
         <Stack spacing={2}>
+          {actionError && <Alert severity="error">{actionError}</Alert>}
           {orders.map((order) => {
             const lines = order.orderItems ?? [];
             const itemSubtotal = lines.reduce(
@@ -274,6 +310,17 @@ export default function ProcessOrders() {
                         {formatPrice(order.orderTotal)}
                       </Typography>
                     </Stack>
+                    <Button
+                      variant="contained"
+                      startIcon={<TaskAlt />}
+                      disabled={Boolean(pendingOrderId)}
+                      onClick={() => finishOrder(order._id)}
+                      sx={{ alignSelf: 'flex-end', mt: 1, bgcolor: '#c4f156', color: '#171a1d', fontWeight: 800, textTransform: 'none', '&:hover': { bgcolor: '#d5ff79' } }}
+                    >
+                      {pendingOrderId === order._id
+                        ? 'Updating…'
+                        : 'Mark as finished'}
+                    </Button>
                   </Stack>
                 </Stack>
               </Box>

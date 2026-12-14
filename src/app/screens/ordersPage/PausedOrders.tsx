@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
+import { CheckCircleOutline, DeleteOutline } from '@mui/icons-material';
 import { Alert, Box, Button, Link, Skeleton, Stack, Typography } from '@mui/material';
 import TabPanel from '@mui/lab/TabPanel';
 import { Link as RouterLink } from 'react-router-dom';
 import { OrderStatus } from '../../../lib/enums/order.enum';
-import { Order } from '../../../lib/types/order';
+import { Order, OrderUpdateInput } from '../../../lib/types/order';
 import { useAuth } from '../../context/AuthContext';
 import OrderService from '../../services/OrderService';
 import { getProductImageUrl } from '../../services/ProductService';
@@ -23,12 +24,49 @@ const formatDate = (date: string) =>
     day: 'numeric',
   });
 
-export default function PausedOrders() {
+interface PausedOrdersProps {
+  refreshKey: number;
+  onOrderUpdated: (nextStatus?: OrderStatus) => void;
+}
+
+export default function PausedOrders({
+  refreshKey,
+  onOrderUpdated,
+}: PausedOrdersProps) {
   const { member, loading: authLoading } = useAuth();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [requestKey, setRequestKey] = useState(0);
+  const [pendingOrderId, setPendingOrderId] = useState('');
+  const [actionError, setActionError] = useState('');
+
+  const updateOrderStatus = async (
+    orderId: string,
+    orderStatus: OrderStatus,
+    confirmation: string
+  ) => {
+    if (!member || pendingOrderId) return;
+    if (!window.confirm(confirmation)) return;
+
+    const input: OrderUpdateInput = { orderId, orderStatus };
+    setPendingOrderId(orderId);
+    setActionError('');
+    try {
+      await new OrderService().updateOrder(input);
+      onOrderUpdated(
+        orderStatus === OrderStatus.DELETE ? undefined : orderStatus
+      );
+    } catch (requestError) {
+      setActionError(
+        requestError instanceof Error
+          ? requestError.message
+          : 'The order could not be updated. Please try again.'
+      );
+    } finally {
+      setPendingOrderId('');
+    }
+  };
 
   useEffect(() => {
     if (authLoading) return;
@@ -62,7 +100,7 @@ export default function PausedOrders() {
       });
 
     return () => controller.abort();
-  }, [authLoading, member, requestKey]);
+  }, [authLoading, member, refreshKey, requestKey]);
 
   return (
     <TabPanel value="PAUSE" className="orders-page__tab-panel">
@@ -108,6 +146,7 @@ export default function PausedOrders() {
         />
       ) : (
         <Stack spacing={2}>
+          {actionError && <Alert severity="error">{actionError}</Alert>}
           {orders.map((order) => {
             const lines = order.orderItems ?? [];
             const itemSubtotal = lines.reduce(
@@ -196,6 +235,44 @@ export default function PausedOrders() {
                     <Stack direction="row" justifyContent="space-between">
                       <Typography sx={{ color: '#20252c', fontSize: 13, fontWeight: 800 }}>Order total</Typography>
                       <Typography sx={{ color: '#20252c', fontSize: 13, fontWeight: 800 }}>{formatPrice(order.orderTotal)}</Typography>
+                    </Stack>
+                    <Stack
+                      direction={{ xs: 'column', sm: 'row' }}
+                      justifyContent="flex-end"
+                      spacing={1}
+                      sx={{ mt: 1 }}
+                    >
+                      <Button
+                        variant="outlined"
+                        color="inherit"
+                        startIcon={<DeleteOutline />}
+                        disabled={Boolean(pendingOrderId)}
+                        onClick={() =>
+                          updateOrderStatus(
+                            order._id,
+                            OrderStatus.DELETE,
+                            'Cancel this order? It will be removed from your active orders.'
+                          )
+                        }
+                        sx={{ color: '#69717b', textTransform: 'none' }}
+                      >
+                        {pendingOrderId === order._id ? 'Updating…' : 'Cancel order'}
+                      </Button>
+                      <Button
+                        variant="contained"
+                        startIcon={<CheckCircleOutline />}
+                        disabled={Boolean(pendingOrderId)}
+                        onClick={() =>
+                          updateOrderStatus(
+                            order._id,
+                            OrderStatus.PROCESS,
+                            'Confirm this order and move it to processing?'
+                          )
+                        }
+                        sx={{ bgcolor: '#c4f156', color: '#171a1d', fontWeight: 800, textTransform: 'none', '&:hover': { bgcolor: '#d5ff79' } }}
+                      >
+                        {pendingOrderId === order._id ? 'Updating…' : 'Confirm order'}
+                      </Button>
                     </Stack>
                   </Stack>
                 </Stack>

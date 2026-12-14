@@ -1,6 +1,11 @@
 import { serverApi } from '../../lib/config';
 import { OrderStatus } from '../../lib/enums/order.enum';
-import { Order, OrderInquiry, OrderItemInput } from '../../lib/types/order';
+import {
+  Order,
+  OrderInquiry,
+  OrderItemInput,
+  OrderUpdateInput,
+} from '../../lib/types/order';
 import { CartItem } from '../context/CartContext';
 
 class OrderService {
@@ -51,6 +56,13 @@ class OrderService {
     });
 
     return this.request<Order[]>(`/order/all?${query.toString()}`, { signal });
+  }
+
+  public updateOrder(input: OrderUpdateInput): Promise<Order> {
+    return this.request<Order>('/order/update', {
+      method: 'POST',
+      body: JSON.stringify(input),
+    });
   }
 }
 

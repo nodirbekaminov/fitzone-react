@@ -31,7 +31,11 @@ const formatDate = (date: string) =>
     day: 'numeric',
   });
 
-export default function FinishedOrders() {
+export default function FinishedOrders({
+  refreshKey,
+}: {
+  refreshKey: number;
+}) {
   const { member, loading: authLoading } = useAuth();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
@@ -70,7 +74,7 @@ export default function FinishedOrders() {
       });
 
     return () => controller.abort();
-  }, [authLoading, member, requestKey]);
+  }, [authLoading, member, refreshKey, requestKey]);
 
   return (
     <TabPanel value="FINISH" className="orders-page__tab-panel">
