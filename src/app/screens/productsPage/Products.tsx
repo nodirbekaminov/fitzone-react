@@ -9,7 +9,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
-import { Link } from 'react-router-dom';
+import { Link, useHistory, useLocation } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import ProductService, {
   getProductImageUrl,
@@ -38,17 +38,38 @@ const priceFormatter = new Intl.NumberFormat('en-US', {
 
 export default function Products() {
   const { addItem } = useCart();
+  const history = useHistory();
+  const location = useLocation();
   const [products, setProducts] = useState<Product[]>([]);
-  const [searchText, setSearchText] = useState('');
-  const [search, setSearch] = useState('');
-  const [collection, setCollection] =
-    useState<ProductCollection | ''>('');
+  const [searchText, setSearchText] = useState(
+    () => new URLSearchParams(location.search).get('search') || ''
+  );
+  const [search, setSearch] = useState(
+    () => new URLSearchParams(location.search).get('search')?.trim() || ''
+  );
+  const [collection, setCollection] = useState<ProductCollection | ''>(() => {
+    const value = new URLSearchParams(location.search).get('collection');
+    return collections.find((item) => item === value) || '';
+  });
   const [order, setOrder] = useState<ProductOrder>('productViews');
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
   const [retry, setRetry] = useState(0);
   const [cartMessage, setCartMessage] = useState('');
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const nextSearch = params.get('search')?.trim() || '';
+    const queryCollection = params.get('collection');
+    const nextCollection =
+      collections.find((item) => item === queryCollection) || '';
+
+    setSearchText(nextSearch);
+    setSearch(nextSearch);
+    setCollection(nextCollection);
+    setPage(1);
+  }, [location.search]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -82,15 +103,37 @@ export default function Products() {
     return () => controller.abort();
   }, [collection, order, page, retry, search]);
 
+  const updateUrlFilters = (
+    nextSearch: string,
+    nextCollection: ProductCollection | ''
+  ) => {
+    const params = new URLSearchParams(location.search);
+    if (nextSearch) params.set('search', nextSearch);
+    else params.delete('search');
+    if (nextCollection) params.set('collection', nextCollection);
+    else params.delete('collection');
+
+    const query = params.toString();
+    history.replace({
+      pathname: location.pathname,
+      search: query ? `?${query}` : '',
+      hash: location.hash,
+    });
+  };
+
   const submitSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const nextSearch = searchText.trim();
     setPage(1);
-    setSearch(searchText.trim());
+    setSearch(nextSearch);
+    updateUrlFilters(nextSearch, collection);
   };
 
   const updateCollection = (value: string) => {
+    const nextCollection = (value as ProductCollection) || '';
     setPage(1);
-    setCollection((value as ProductCollection) || '');
+    setCollection(nextCollection);
+    updateUrlFilters(search, nextCollection);
   };
 
   const updateOrder = (value: string) => {
@@ -188,7 +231,9 @@ export default function Products() {
         {cartMessage && (
           <Alert
             className="fitzone-catalog__cart-message"
-            severity={cartMessage.startsWith('Could not') ? 'warning' : 'success'}
+            severity={
+              cartMessage.startsWith('Could not') ? 'warning' : 'success'
+            }
             onClose={() => setCartMessage('')}
           >
             {cartMessage}

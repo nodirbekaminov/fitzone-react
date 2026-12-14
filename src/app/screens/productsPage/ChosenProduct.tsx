@@ -5,6 +5,7 @@ import {
   CheckCircleOutline,
   Remove,
   ShoppingBag,
+  Visibility,
 } from '@mui/icons-material';
 import {
   Alert,
@@ -171,6 +172,14 @@ export default function ChosenProduct() {
               <Typography component="h1" className="chosen-product-title">
                 {product.productName}
               </Typography>
+              <Stack
+                className="chosen-product-views"
+                direction="row"
+                alignItems="center"
+              >
+                <Visibility aria-hidden="true" />
+                <span>{product.productViews} views</span>
+              </Stack>
               <Typography className="chosen-product-price">
                 {priceFormatter.format(product.productPrice)}
               </Typography>

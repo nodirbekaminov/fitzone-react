@@ -172,6 +172,18 @@
   line-height: 1.12;
 }
 
+.chosen-product-views {
+  gap: 7px;
+  color: #69717b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chosen-product-views .MuiSvgIcon-root {
+  color: #c4f156;
+  font-size: 17px;
+}
+
 .chosen-product-price.MuiTypography-root {
   color: #a8792e;
   font-size: 24px;
