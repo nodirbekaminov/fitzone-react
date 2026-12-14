@@ -103,11 +103,10 @@
   color: #667447;
 }
 
-.auth-dialog__note.MuiTypography-root {
-  margin-top: 8px;
-  color: #858c93;
-  font-size: 11px;
-  text-align: center;
+.auth-dialog__feedback.MuiAlert-root {
+  margin-top: 10px;
+  border-radius: 8px;
+  font-size: 12px;
 }
 
 .auth-dialog__switch.MuiTypography-root {
