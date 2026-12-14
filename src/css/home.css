@@ -525,6 +525,236 @@
   content: '';
 }
 
+/** FITZONE PROMOTION **/
+
+.fitzone-promotion {
+  position: relative;
+  overflow: hidden;
+  padding: 76px 0;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(215, 182, 134, 0.2), transparent 32%),
+    linear-gradient(120deg, #20252c, #343a42);
+  color: #fff;
+}
+
+.fitzone-promotion__content {
+  position: relative;
+  min-height: 250px;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row;
+  gap: 32px;
+}
+
+.fitzone-promotion__copy {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+}
+
+.fitzone-promotion__eyebrow.MuiTypography-root {
+  color: #e4c99e;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.fitzone-promotion__title.MuiTypography-root {
+  margin-top: 12px;
+  color: #fff;
+  font-size: clamp(30px, 4.6vw, 52px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.fitzone-promotion__description.MuiTypography-root {
+  max-width: 500px;
+  margin-top: 16px;
+  color: #d5d9de;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.fitzone-promotion__button.MuiButton-root {
+  margin-top: 26px;
+  border-radius: 999px;
+  padding: 12px 20px;
+  background: #d7b686;
+  color: #272727;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: none;
+}
+
+.fitzone-promotion__button.MuiButton-root:hover {
+  background: #c6a36f;
+}
+
+.fitzone-promotion__mark {
+  color: rgba(215, 182, 134, 0.14);
+  font-size: clamp(54px, 11vw, 140px);
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/** ACTIVE MEMBERS **/
+
+.active-members {
+  padding: 76px 0 88px;
+  background: #f4f6f8;
+}
+
+.active-members__section {
+  gap: 32px;
+}
+
+.active-members__heading {
+  text-align: center;
+}
+
+.active-members__eyebrow.MuiTypography-root {
+  color: #a8792e;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.active-members__title.MuiTypography-root {
+  margin-top: 8px;
+  color: #20252c;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.active-members__description.MuiTypography-root {
+  margin-top: 10px;
+  color: #69717b;
+  font-size: 15px;
+}
+
+.active-members__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.active-member-card {
+  overflow: hidden;
+  border: 1px solid #e6e8eb;
+  border-radius: 16px;
+  padding: 14px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(29, 37, 46, 0.05);
+}
+
+.active-member-card__portrait {
+  position: relative;
+  aspect-ratio: 1 / 0.86;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f0f2f4;
+}
+
+.active-member-card__initials {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #a8792e;
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.active-member-card__image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.active-member-card__name.MuiTypography-root {
+  overflow: hidden;
+  margin-top: 14px;
+  color: #20252c;
+  font-size: 16px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.active-member-card__points.MuiTypography-root {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  color: #747c86;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.active-member-card__points .MuiSvgIcon-root {
+  color: #a8792e;
+  font-size: 18px;
+}
+
+.active-members__message.MuiTypography-root {
+  padding: 32px 0;
+  color: #69717b;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .active-members__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .fitzone-promotion {
+    padding: 56px 0;
+  }
+
+  .fitzone-promotion__content {
+    min-height: auto;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .fitzone-promotion__mark {
+    align-self: flex-end;
+    margin-top: -16px;
+    font-size: 54px;
+  }
+
+  .active-members {
+    padding: 56px 0 64px;
+  }
+
+  .active-members__grid {
+    gap: 12px;
+  }
+
+  .active-member-card {
+    border-radius: 12px;
+    padding: 10px;
+  }
+
+  .active-member-card__name.MuiTypography-root {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .active-members__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1000px) {
   .new-products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

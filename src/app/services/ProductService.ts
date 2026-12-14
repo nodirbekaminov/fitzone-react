@@ -1,19 +1,8 @@
 import { serverApi } from '../../lib/config';
+import { getMediaUrl } from '../../lib/media';
 import { Product, ProductInquiry } from '../../lib/types/product';
 
-export function getProductImageUrl(path?: string): string {
-  if (!path) return '';
-  if (/^https?:\/\//i.test(path)) return path;
-
-  const normalizedPath = path.replace(/\\/g, '/');
-  const uploadsIndex = normalizedPath.toLowerCase().lastIndexOf('/uploads/');
-  const relativePath =
-    uploadsIndex >= 0
-      ? normalizedPath.slice(uploadsIndex + 1)
-      : normalizedPath.replace(/^\/+/, '');
-
-  return `${serverApi}/${relativePath}`;
-}
+export const getProductImageUrl = getMediaUrl;
 
 class ProductService {
   public async getProducts(
