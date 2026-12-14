@@ -8,6 +8,7 @@ import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider } from '@mui/material/styles';
 import theme from './app/MaterialTheme';
 import { BrowserRouter as Router } from 'react-router-dom';
+import { CartProvider } from './app/context/CartContext';
 import './css/index.css';
 
 const container = document.getElementById('root')!;
@@ -18,9 +19,11 @@ root.render(
     <Provider store={store}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <Router>
-          <App />
-        </Router>
+        <CartProvider>
+          <Router>
+            <App />
+          </Router>
+        </CartProvider>
       </ThemeProvider>
     </Provider>
   </React.StrictMode>

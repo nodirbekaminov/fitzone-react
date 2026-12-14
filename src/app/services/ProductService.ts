@@ -5,6 +5,24 @@ import { Product, ProductInquiry } from '../../lib/types/product';
 export const getProductImageUrl = getMediaUrl;
 
 class ProductService {
+  public async getProduct(
+    productId: string,
+    signal?: AbortSignal
+  ): Promise<Product> {
+    const response = await fetch(
+      `${serverApi}/product/${encodeURIComponent(productId)}`,
+      {
+        credentials: 'include',
+        signal,
+      }
+    );
+    if (!response.ok) {
+      throw new Error(`Product request failed (${response.status})`);
+    }
+
+    return (await response.json()) as Product;
+  }
+
   public async getProducts(
     input: ProductInquiry,
     signal?: AbortSignal
