@@ -1,89 +1,52 @@
-import React from 'react';
-import { Box, Container, Stack } from '@mui/material';
+import { FitnessCenter } from '@mui/icons-material';
+import { Box, Container, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
-import styled from 'styled-components';
-
-const Footers = styled.div`
-  width: 100%;
-  height: 590px;
-  display: flex;
-  background: #343434;
-  background-size: cover;
-`;
 
 export default function Footer() {
-  const authMember = null;
-
   return (
-    <Footers>
-      <Container>
-        <Stack flexDirection={'row'} sx={{ mt: '94px' }}>
-          <Stack flexDirection={'column'} style={{ width: '340px' }}>
-            <Box>
-              <img width={'100px'} src={'/icons/burak.svg'} />
-            </Box>
-            <Box className={'foot-desc-txt'}>
-              Focusing on the gourmet Turkish breakfast as well as the youth
-              society, CZN Burak Gurme aims to bring Turkish cuisine back. CZN
-              Burak Gurme creates an illusion with its cuisine.
-            </Box>
-            <Box className="sns-context">
-              <img src={'/icons/facebook.svg'} />
-              <img src={'/icons/twitter.svg'} />
-              <img src={'/icons/instagram.svg'} />
-              <img src={'/icons/youtube.svg'} />
-            </Box>
-          </Stack>
-          <Stack sx={{ ml: '288px' }} flexDirection={'row'}>
-            <Stack>
-              <Box>
-                <Box className={'foot-category-title'}>Bo'limlar</Box>
-                <Box className={'foot-category-link'}>
-                  <Link to="/">Home</Link>
-                  <Link to="/products">Products</Link>
-                  {authMember && <Link to="/orders">Orders</Link>}
-                  <Link to="/help">Help</Link>
-                </Box>
-              </Box>
+    <Box component="footer" className="site-footer">
+      <Container maxWidth="lg">
+        <Stack className="site-footer__main" direction="row">
+          <Box className="site-footer__brand-column">
+            <Link to="/" className="site-brand site-footer__brand">
+              <FitnessCenter className="site-brand__icon" aria-hidden="true" />
+              <span>FITZONE</span>
+              <span className="site-brand__accent">.</span>
+            </Link>
+            <Typography className="site-footer__description">
+              Sports nutrition and training essentials for every stage of your
+              fitness journey.
+            </Typography>
+          </Box>
+
+          <Box className="site-footer__link-column">
+            <Typography component="h2" className="site-footer__heading">
+              Explore
+            </Typography>
+            <Stack className="site-footer__links">
+              <Link to="/products">All products</Link>
+              <Link to="/products">Sports nutrition</Link>
+              <Link to="/products">Training equipment</Link>
             </Stack>
-            <Stack sx={{ ml: '100px' }}>
-              <Box>
-                <Box className={'foot-category-title'}>Find us</Box>
-                <Box
-                  flexDirection={'column'}
-                  sx={{ mt: '20px' }}
-                  className={'foot-category-link'}
-                  justifyContent={'space-between'}
-                >
-                  <Box flexDirection={'row'} className={'find-us'}>
-                    <span>L.</span>
-                    <div>Downtown, Dubai</div>
-                  </Box>
-                  <Box className={'find-us'}>
-                    <span>P.</span>
-                    <div>+971 4 554 7777</div>
-                  </Box>
-                  <Box className={'find-us'}>
-                    <span>E.</span>
-                    <div>devexuz@gmail.com</div>
-                  </Box>
-                  <Box className={'find-us'}>
-                    <span>H.</span>
-                    <div>Visit 24 hours</div>
-                  </Box>
-                </Box>
-              </Box>
+          </Box>
+
+          <Box className="site-footer__link-column">
+            <Typography component="h2" className="site-footer__heading">
+              FitZone
+            </Typography>
+            <Stack className="site-footer__links">
+              <Link to="/about">About us</Link>
+              <Link to="/help">Help center</Link>
+              <Link to="/contact">Contact</Link>
             </Stack>
-          </Stack>
+          </Box>
         </Stack>
-        <Stack
-          style={{ border: '1px solid #C5C8C9', width: '100%', opacity: '0.2' }}
-          sx={{ mt: '80px' }}
-        ></Stack>
-        <Stack className={'copyright-txt'}>
-          © Copyright Devex Global, All rights reserved.
+
+        <Stack className="site-footer__bottom" direction="row">
+          <Typography>© {new Date().getFullYear()} FitZone. All rights reserved.</Typography>
+          <Link to="/help">Shopping information</Link>
         </Stack>
       </Container>
-    </Footers>
+    </Box>
   );
 }

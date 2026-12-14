@@ -9,6 +9,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import theme from './app/MaterialTheme';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { CartProvider } from './app/context/CartContext';
+import { AuthProvider } from './app/context/AuthContext';
 import './css/index.css';
 
 const container = document.getElementById('root')!;
@@ -20,9 +21,11 @@ root.render(
       <ThemeProvider theme={theme}>
         <CssBaseline />
         <CartProvider>
-          <Router>
-            <App />
-          </Router>
+          <AuthProvider>
+            <Router>
+              <App />
+            </Router>
+          </AuthProvider>
         </CartProvider>
       </ThemeProvider>
     </Provider>
