@@ -756,6 +756,164 @@
   }
 }
 
+/** FITNESS INSPIRATION **/
+
+.fitness-inspiration {
+  padding: 84px 0 96px;
+  background: #20252c;
+  color: #fff;
+}
+
+.fitness-inspiration__section {
+  gap: 40px;
+}
+
+.fitness-inspiration__heading {
+  max-width: 620px;
+}
+
+.fitness-inspiration__eyebrow.MuiTypography-root {
+  color: #c4f156;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.fitness-inspiration__title.MuiTypography-root {
+  margin-top: 12px;
+  color: #fff;
+  font-size: clamp(32px, 4.5vw, 52px);
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+.fitness-inspiration__description.MuiTypography-root {
+  margin-top: 14px;
+  color: #c9cdd2;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.fitness-inspiration__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fitness-inspiration-card {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid #3d444d;
+  border-radius: 18px;
+  padding: 22px;
+  background: linear-gradient(150deg, #30363e, #272c33);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.fitness-inspiration-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(196, 241, 86, 0.75);
+}
+
+.fitness-inspiration-card__top {
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fitness-inspiration-card__number {
+  color: #c4f156;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.fitness-inspiration-card__top .MuiSvgIcon-root {
+  box-sizing: content-box;
+  border: 1px solid rgba(196, 241, 86, 0.35);
+  border-radius: 50%;
+  padding: 10px;
+  color: #c4f156;
+  font-size: 20px;
+}
+
+.fitness-inspiration-card__category.MuiTypography-root {
+  margin-top: 28px;
+  color: #c4f156;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.fitness-inspiration-card__title.MuiTypography-root {
+  margin-top: 8px;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.fitness-inspiration-card__description.MuiTypography-root {
+  margin-top: 10px;
+  color: #c9cdd2;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.fitness-inspiration-card__link.MuiButton-root {
+  justify-content: flex-start;
+  margin-top: auto;
+  padding: 22px 0 0;
+  color: #c4f156;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: none;
+}
+
+.fitness-inspiration-card__link.MuiButton-root:hover {
+  background: transparent;
+  color: #d5ff79;
+}
+
+.fitness-inspiration-card__link.MuiButton-root:focus-visible {
+  outline: 2px solid #c4f156;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+  .fitness-inspiration__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .fitness-inspiration {
+    padding: 64px 0 72px;
+  }
+
+  .fitness-inspiration__section {
+    gap: 28px;
+  }
+
+  .fitness-inspiration__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fitness-inspiration-card {
+    min-height: 260px;
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fitness-inspiration-card {
+    transition: none;
+  }
+}
+
 @media (max-width: 1000px) {
   .new-products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
