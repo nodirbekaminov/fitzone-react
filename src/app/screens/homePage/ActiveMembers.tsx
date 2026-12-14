@@ -69,8 +69,11 @@ export default function ActiveMembers() {
               FitZone members could not be loaded. Please try again later.
             </Typography>
           ) : members.length === 0 ? (
-            <Typography className="active-members__message" role="status">
-              The FitZone community leaderboard will appear here soon.
+            <Typography
+              className="active-members__message fitzone-empty-state"
+              role="status"
+            >
+              No active FitZone members yet. Check back soon.
             </Typography>
           ) : (
             <Box className="active-members__grid">
