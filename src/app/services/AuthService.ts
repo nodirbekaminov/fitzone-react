@@ -17,6 +17,7 @@ export interface MemberUpdateInput {
   memberAddress?: string;
   memberDesc?: string;
   memberPassword?: string;
+  memberImage?: File;
 }
 
 class AuthService {
@@ -25,7 +26,10 @@ class AuthService {
       ...init,
       credentials: 'include',
       headers: {
-        ...(init.body ? { 'Content-Type': 'application/json' } : {}),
+        ...(init.body &&
+        !(typeof FormData !== 'undefined' && init.body instanceof FormData)
+          ? { 'Content-Type': 'application/json' }
+          : {}),
         ...init.headers,
       },
     });
@@ -60,6 +64,26 @@ class AuthService {
   }
 
   public updateMember(input: MemberUpdateInput): Promise<Member> {
+    if (input.memberImage) {
+      const formData = new FormData();
+      formData.append('memberImage', input.memberImage);
+      if (input.memberNick !== undefined)
+        formData.append('memberNick', input.memberNick);
+      if (input.memberPhone !== undefined)
+        formData.append('memberPhone', input.memberPhone);
+      if (input.memberAddress !== undefined)
+        formData.append('memberAddress', input.memberAddress);
+      if (input.memberDesc !== undefined)
+        formData.append('memberDesc', input.memberDesc);
+      if (input.memberPassword !== undefined)
+        formData.append('memberPassword', input.memberPassword);
+
+      return this.request<Member>('/member/update', {
+        method: 'POST',
+        body: formData,
+      });
+    }
+
     return this.request<Member>('/member/update', {
       method: 'POST',
       body: JSON.stringify(input),
