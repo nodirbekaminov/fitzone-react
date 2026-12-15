@@ -3,10 +3,10 @@ import { Box, Container, Stack } from '@mui/material';
 import Divider from '../../components/divider';
 
 const highlights = [
-  { value: '7', label: 'Product categories' },
-  { value: '3', label: 'Nutrition categories' },
-  { value: '3', label: 'Training gear categories' },
-  { value: '1', label: 'FitZone shop' },
+  { value: '12+', label: 'Weekly classes' },
+  { value: '1:1', label: 'Coach support' },
+  { value: '3', label: 'Membership plans' },
+  { value: '7 days', label: 'A week to train' },
 ];
 
 export default function Statistics() {
@@ -14,7 +14,7 @@ export default function Statistics() {
     <Box
       component="section"
       className="static-frame"
-      aria-label="FitZone at a glance"
+      aria-label="Example FitZone gym highlights"
     >
       <Container maxWidth="lg">
         <Stack className="info" direction="row">
@@ -30,6 +30,9 @@ export default function Statistics() {
             </Fragment>
           ))}
         </Stack>
+        <Box className="static-note">
+          Example figures — update these with FitZone’s confirmed gym details.
+        </Box>
       </Container>
     </Box>
   );

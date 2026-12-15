@@ -37,7 +37,9 @@ class AuthService {
     const payload = await response.json().catch(() => null);
     if (!response.ok) {
       const message =
-        payload?.message || payload?.name || `Request failed (${response.status})`;
+        payload?.message ||
+        payload?.name ||
+        `Request failed (${response.status})`;
       throw new Error(String(message));
     }
     return payload as T;

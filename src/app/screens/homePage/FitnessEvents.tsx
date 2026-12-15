@@ -1,7 +1,26 @@
-import { ArrowForward, FitnessCenter } from '@mui/icons-material';
-import { Box, Button, Container, Stack, Typography } from '@mui/material';
-import { Link } from 'react-router-dom';
-import { plans } from '../../../lib/data/plans';
+import { CalendarMonth, FitnessCenter, Groups } from '@mui/icons-material';
+import { Box, Container, Stack, Typography } from '@mui/material';
+
+const events = [
+  {
+    label: 'WEEKLY CLASS',
+    title: 'Strength Foundations',
+    description: 'Learn the basics of strength training with a coach-led group.',
+    icon: <FitnessCenter aria-hidden="true" />,
+  },
+  {
+    label: 'COMMUNITY SESSION',
+    title: 'Move Together',
+    description: 'A welcoming full-body workout for every experience level.',
+    icon: <Groups aria-hidden="true" />,
+  },
+  {
+    label: 'WEEKLY CLASS',
+    title: 'Mobility & Recovery',
+    description: 'Build flexibility and make space for recovery in your routine.',
+    icon: <CalendarMonth aria-hidden="true" />,
+  },
+];
 
 export default function FitnessEvents() {
   return (
@@ -14,26 +33,26 @@ export default function FitnessEvents() {
         <Stack className="fitness-inspiration__section">
           <Box className="fitness-inspiration__heading">
             <Typography className="fitness-inspiration__eyebrow">
-              FITZONE TRAINING INSPIRATION
+              FITZONE COMMUNITY
             </Typography>
             <Typography
               component="h2"
               id="fitness-inspiration-title"
               className="fitness-inspiration__title"
             >
-              Find your next focus.
+              Events & group training
             </Typography>
             <Typography className="fitness-inspiration__description">
-              Explore the FitZone catalog by the way you like to move.
+              Find a class, meet the community, and make your next session count.
             </Typography>
           </Box>
 
           <Box className="fitness-inspiration__grid">
-            {plans.map((plan, index) => (
+            {events.map((event, index) => (
               <Box
                 component="article"
                 className="fitness-inspiration-card"
-                key={plan.id}
+                key={event.title}
               >
                 <Stack
                   className="fitness-inspiration-card__top"
@@ -42,28 +61,20 @@ export default function FitnessEvents() {
                   <span className="fitness-inspiration-card__number">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <FitnessCenter aria-hidden="true" />
+                  {event.icon}
                 </Stack>
                 <Typography className="fitness-inspiration-card__category">
-                  {plan.category}
+                  {event.label}
                 </Typography>
                 <Typography
                   component="h3"
                   className="fitness-inspiration-card__title"
                 >
-                  {plan.title}
+                  {event.title}
                 </Typography>
                 <Typography className="fitness-inspiration-card__description">
-                  {plan.description}
+                  {event.description}
                 </Typography>
-                <Button
-                  component={Link}
-                  to="/products"
-                  className="fitness-inspiration-card__link"
-                  endIcon={<ArrowForward />}
-                >
-                  Explore products
-                </Button>
               </Box>
             ))}
           </Box>

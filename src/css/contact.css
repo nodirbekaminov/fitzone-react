@@ -6,6 +6,18 @@
   background: #f4f6f8;
 }
 
+.contact-page__heading { margin-bottom: 28px; }
+.contact-page__details { display: grid; grid-template-columns: .8fr 1.2fr; gap: 18px; align-items: start; }
+.contact-page__details .contact-page__card { align-items: flex-start; text-align: left; padding: 30px; }
+.contact-page__details a { display: flex; align-items: center; gap: 10px; margin-top: 18px; color: #293139; font-weight: 700; text-decoration: none; }
+.contact-page__details a .MuiSvgIcon-root, .contact-page__eyebrow .MuiSvgIcon-root { color: #799a2e; }
+.contact-page__note.MuiTypography-root { display: flex; align-items: flex-start; gap: 8px; margin-top: 22px; color: #727a81; font-size: 12px; line-height: 1.6; }
+.contact-page__location h2 { margin: 10px 0 4px; font-size: 22px; }
+.contact-page__location p { color: #5f6870; line-height: 1.6; }
+.contact-page__location .contact-page__map-link { color: #58751e; font-size: 13px; text-decoration: underline; }
+.contact-page__location iframe { width: 100%; height: 260px; margin-top: 18px; border: 0; border-radius: 10px; }
+@media (max-width: 760px) { .contact-page__details { grid-template-columns: 1fr; } }
+
 .contact-page__card {
   display: flex;
   align-items: center;

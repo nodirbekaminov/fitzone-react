@@ -17,6 +17,7 @@ import FitnessCenterIcon from '@mui/icons-material/FitnessCenter';
 import LoginIcon from '@mui/icons-material/Login';
 import PersonAddAlt1Icon from '@mui/icons-material/PersonAddAlt1';
 import { useAuth } from '../../context/AuthContext';
+import { Member } from '../../../lib/types/member';
 import '../../../css/auth.css';
 
 export type AuthenticationMode = 'login' | 'signup';
@@ -25,6 +26,7 @@ interface AuthenticationModalProps {
   open: boolean;
   mode: AuthenticationMode;
   onClose: () => void;
+  onSuccess?: (member: Member) => void;
   onModeChange: (mode: AuthenticationMode) => void;
 }
 
@@ -32,6 +34,7 @@ export default function AuthenticationModal({
   open,
   mode,
   onClose,
+  onSuccess,
   onModeChange,
 }: AuthenticationModalProps) {
   const isSignup = mode === 'signup';
@@ -53,14 +56,20 @@ export default function AuthenticationModal({
     const memberPhone = String(formData.get('memberPhone') || '').trim();
 
     try {
+      let authenticatedMember: Member;
       if (isSignup) {
-        await signup({ memberNick, memberPhone, memberPassword });
+        authenticatedMember = await signup({
+          memberNick,
+          memberPhone,
+          memberPassword,
+        });
         setSuccess('Your FitZone account is ready.');
       } else {
-        await login({ memberNick, memberPassword });
+        authenticatedMember = await login({ memberNick, memberPassword });
         setSuccess('You are signed in to FitZone.');
       }
-      onClose();
+      if (onSuccess) onSuccess(authenticatedMember);
+      else onClose();
     } catch (requestError) {
       setError(
         requestError instanceof Error
@@ -92,7 +101,9 @@ export default function AuthenticationModal({
       >
         <IconButton
           className="auth-dialog__close"
-          aria-label={isSignup ? 'Close sign up dialog' : 'Close sign in dialog'}
+          aria-label={
+            isSignup ? 'Close sign up dialog' : 'Close sign in dialog'
+          }
           onClick={onClose}
           disabled={pending}
         >
@@ -101,7 +112,9 @@ export default function AuthenticationModal({
         <DialogContent className="auth-dialog__content">
           <Box className="auth-dialog__visual" aria-hidden="true">
             <FitnessCenterIcon className="auth-dialog__mark" />
-            <Typography className="auth-dialog__visual-title">FITZONE</Typography>
+            <Typography className="auth-dialog__visual-title">
+              FITZONE
+            </Typography>
             <Typography className="auth-dialog__visual-copy">
               Build your routine. Find your gear.
             </Typography>
@@ -189,9 +202,7 @@ export default function AuthenticationModal({
               {isSignup ? 'Already have an account?' : 'New to FitZone?'}{' '}
               <Button
                 className="auth-dialog__switch-button"
-                onClick={() =>
-                  handleModeChange(isSignup ? 'login' : 'signup')
-                }
+                onClick={() => handleModeChange(isSignup ? 'login' : 'signup')}
                 disabled={pending}
               >
                 {isSignup ? 'Sign in' : 'Create an account'}

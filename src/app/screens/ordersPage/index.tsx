@@ -3,16 +3,23 @@ import { AccountCircle } from '@mui/icons-material';
 import { Box, Container, Stack, Tab, Typography } from '@mui/material';
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
+import { useLocation } from 'react-router-dom';
 import PausedOrders from './PausedOrders';
 import ProcessOrders from './ProcessOrders';
 import FinishedOrders from './FinishedOrders';
+import MembershipPlans from './MembershipPlans';
 import { useAuth } from '../../context/AuthContext';
 import { getMediaUrl } from '../../../lib/media';
 import { OrderStatus } from '../../../lib/enums/order.enum';
 import '../../../css/order.css';
 
 export default function OrdersPage() {
-  const [value, setValue] = useState('PAUSE');
+  const location = useLocation();
+  const [value, setValue] = useState(
+    () => new URLSearchParams(location.search).get('tab') === 'membership'
+      ? 'MEMBERSHIP'
+      : 'PAUSE'
+  );
   const [refreshKey, setRefreshKey] = useState(0);
   const { member, loading } = useAuth();
 
@@ -30,7 +37,7 @@ export default function OrdersPage() {
             Your orders
           </Typography>
           <Typography className="orders-page__description">
-            Review your orders by their current status.
+            Review your orders and saved membership plans.
           </Typography>
         </Stack>
 
@@ -47,6 +54,7 @@ export default function OrdersPage() {
                   <Tab label="Paused" value="PAUSE" />
                   <Tab label="Processing" value="PROCESS" />
                   <Tab label="Finished" value="FINISH" />
+                  <Tab label="Membership plans" value="MEMBERSHIP" />
                 </TabList>
               </Box>
               <PausedOrders
@@ -58,6 +66,7 @@ export default function OrdersPage() {
                 onOrderUpdated={handleOrderUpdated}
               />
               <FinishedOrders refreshKey={refreshKey} />
+              <MembershipPlans member={member} authLoading={loading} />
             </TabContext>
           </Box>
 

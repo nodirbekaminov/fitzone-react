@@ -233,3 +233,64 @@
     padding: 20px;
   }
 }
+.membership-order-empty,
+.membership-order-card {
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid #dce2e5;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.membership-order-empty {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  color: #59646c;
+}
+
+.membership-order-empty > .MuiSvgIcon-root {
+  color: #769822;
+  font-size: 32px;
+}
+
+.membership-order-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.membership-order-card__eyebrow.MuiTypography-root {
+  color: #68871e;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.membership-order-card__status {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #eaf5c8;
+  color: #415817;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.membership-order-card__price.MuiTypography-root {
+  margin: 18px 0;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.membership-order-card__price span,
+.membership-order-card__note.MuiTypography-root {
+  color: #69717b;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.membership-order-card__note.MuiTypography-root {
+  margin-bottom: 16px;
+}

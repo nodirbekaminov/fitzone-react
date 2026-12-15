@@ -1,4 +1,4 @@
-import { ArrowForward, PlayArrow } from '@mui/icons-material';
+import { ArrowForward } from '@mui/icons-material';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 
@@ -10,58 +10,50 @@ export default function Hero() {
       <Container maxWidth="xl" className="home-hero__container">
         <Stack className="home-hero__content">
           <Typography className="home-hero__eyebrow">
-            EQUIPMENT · NUTRITION · PERFORMANCE
+            TRAIN TOGETHER · GET STRONGER · FEEL BETTER
           </Typography>
           <Typography component="h1" className="home-hero__title">
-            Your next level
+            Find your
             <br />
-            <span>starts here.</span>
+            <span>stronger.</span>
           </Typography>
           <Typography className="home-hero__description">
-            Shop the training essentials that keep you moving, from everyday
-            equipment to sports nutrition.
+            A welcoming gym, expert coaches, and flexible memberships to help
+            you build a routine that lasts.
           </Typography>
           <Stack className="home-hero__actions" direction="row">
             <Button
               component={Link}
-              to="/products"
+              to="/signup"
               className="home-hero__primary-action"
               endIcon={<ArrowForward />}
             >
-              Shop products
-            </Button>
-            <Button
-              component={Link}
-              to="/products"
-              className="home-hero__secondary-action"
-              startIcon={<PlayArrow />}
-            >
-              Explore the catalog
+              Explore memberships
             </Button>
           </Stack>
           <Box
             className="home-hero__metrics"
-            aria-label="FitZone catalog highlights"
+            aria-label="FitZone gym highlights"
           >
             <Box>
-              <strong>7</strong>
-              <span>product categories</span>
+              <strong>12+</strong>
+              <span>weekly classes</span>
             </Box>
             <Box>
-              <strong>3</strong>
-              <span>nutrition categories</span>
+              <strong>1:1</strong>
+              <span>coach support</span>
             </Box>
             <Box>
-              <strong>3</strong>
-              <span>training gear categories</span>
+              <strong>7 days</strong>
+              <span>to train each week</span>
             </Box>
           </Box>
         </Stack>
         <Box className="home-hero__visual">
           <img
             {...heroImagePriority}
-            src="/assets/hero-training.webp"
-            alt="Athlete training with weights in a modern gym"
+            src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=85"
+            alt="Athletes training together in a modern gym"
           />
           <Box className="home-hero__visual-caption">
             <span>MOVE WITH PURPOSE</span>
@@ -71,13 +63,13 @@ export default function Hero() {
       </Container>
       <Box
         className="home-hero__ticker"
-        aria-label="FitZone product categories"
+        aria-label="FitZone training values"
       >
-        <span>SPORTS NUTRITION</span>
-        <span>TRAINING GEAR</span>
-        <span>ACTIVEWEAR</span>
+        <span>COACH-LED CLASSES</span>
+        <span>STRENGTH</span>
+        <span>COMMUNITY</span>
         <span>FITZONE</span>
-        <span>SPORTS NUTRITION</span>
+        <span>YOUR PACE</span>
       </Box>
     </Box>
   );

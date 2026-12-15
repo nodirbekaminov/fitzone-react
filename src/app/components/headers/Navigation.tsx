@@ -4,12 +4,10 @@ import {
   FitnessCenter,
   Menu as MenuIcon,
   Search,
-  ShoppingBag,
 } from '@mui/icons-material';
 import {
   AppBar,
   Avatar,
-  Badge,
   Box,
   Button,
   Container,
@@ -30,6 +28,7 @@ import Basket from './Basket';
 const navigationItems = [
   { label: 'Home', to: '/', exact: true },
   { label: 'Products', to: '/products' },
+  { label: 'Orders', to: '/orders' },
   { label: 'About us', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];
