@@ -10,8 +10,7 @@ export default function Footer() {
           <Box className="site-footer__brand-column">
             <Link to="/" className="site-brand site-footer__brand">
               <FitnessCenter className="site-brand__icon" aria-hidden="true" />
-              <span>FITZONE</span>
-              <span className="site-brand__accent">.</span>
+              <span>FITZONE</span><span className="site-brand__accent">.</span>
             </Link>
             <Typography className="site-footer__description">
               Sports nutrition and training essentials for every stage of your

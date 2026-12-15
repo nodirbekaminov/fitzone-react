@@ -66,8 +66,7 @@ export default function Navigation() {
         <Toolbar disableGutters className="site-nav__toolbar">
           <Link to="/" className="site-brand" aria-label="FitZone home">
             <FitnessCenter className="site-brand__icon" aria-hidden="true" />
-            <span>FITZONE</span>
-            <span className="site-brand__accent">.</span>
+            <span>FITZONE</span><span className="site-brand__accent">.</span>
           </Link>
 
           <Box component="nav" className="site-nav__links" aria-label="Main navigation">
@@ -113,10 +112,10 @@ export default function Navigation() {
               </>
             ) : !loading ? (
               <Stack className="site-nav__auth" direction="row">
-                <Button component={Link} to="/login" className="site-nav__login">
+                <Button component={Link} to={{ pathname: '/login', state: { returnTo: { pathname: '/' } } }} className="site-nav__login">
                   Log in
                 </Button>
-                <Button component={Link} to="/signup" className="site-nav__signup">
+                <Button component={Link} to={{ pathname: '/signup', state: { returnTo: { pathname: '/' } } }} className="site-nav__signup">
                   Join FitZone
                 </Button>
               </Stack>

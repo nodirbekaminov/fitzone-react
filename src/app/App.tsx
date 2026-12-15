@@ -28,10 +28,9 @@ function App() {
       : location.pathname === '/login'
         ? 'login'
         : null;
-  const routeLocation =
-    authenticationMode && authState?.returnTo
-      ? { ...location, ...authState.returnTo }
-      : location;
+  const routeLocation = authenticationMode
+    ? { ...location, pathname: '/' }
+    : location;
 
   const closeAuthentication = () => {
     const returnTo = authState?.returnTo || { pathname: '/' };
