@@ -9,7 +9,8 @@ import {
 } from 'react';
 import { Product } from '../../lib/types/product';
 
-const CART_STORAGE_KEY = 'fitzone-cart-v1';
+// Product snapshots saved before USD pricing contain amounts in another currency.
+const CART_STORAGE_KEY = 'fitzone-cart-usd-v2';
 
 export interface CartItem {
   product: Product;

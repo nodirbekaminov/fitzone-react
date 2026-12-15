@@ -37,3 +37,11 @@ export function getPendingMembership(
     return null;
   }
 }
+
+export function clearPendingMembership(memberId: string): void {
+  try {
+    window.localStorage.removeItem(storageKey(memberId));
+  } catch {
+    // Active membership remains available from the server without browser storage.
+  }
+}

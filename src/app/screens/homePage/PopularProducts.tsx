@@ -1,3 +1,4 @@
+import { formatPrice } from '../../../lib/currency';
 import { useEffect, useState } from 'react';
 import { ArrowForward, FitnessCenter, Visibility } from '@mui/icons-material';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
@@ -20,12 +21,6 @@ const collectionLabels: Record<ProductCollection, string> = {
   [ProductCollection.CLOTHING]: 'Clothing',
   [ProductCollection.OTHER]: 'Other',
 };
-
-const priceFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'UZS',
-  maximumFractionDigits: 0,
-});
 
 export default function PopularProducts() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -145,7 +140,7 @@ export default function PopularProducts() {
                             {product.productName}
                           </Typography>
                           <Typography className="popular-product-card__price">
-                            {priceFormatter.format(product.productPrice)}
+                            {formatPrice(product.productPrice)}
                           </Typography>
                         </Stack>
                         <Stack

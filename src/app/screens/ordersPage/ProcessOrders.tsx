@@ -1,3 +1,4 @@
+import { formatPrice } from '../../../lib/currency';
 import { useEffect, useState } from 'react';
 import { TaskAlt } from '@mui/icons-material';
 import {
@@ -17,13 +18,6 @@ import { useAuth } from '../../context/AuthContext';
 import OrderService from '../../services/OrderService';
 import { getProductImageUrl } from '../../services/ProductService';
 import OrderEmptyState from './OrderEmptyState';
-
-const formatPrice = (price: number) =>
-  new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'UZS',
-    maximumFractionDigits: 0,
-  }).format(price);
 
 const formatDate = (date: string) =>
   new Date(date).toLocaleDateString('en-US', {

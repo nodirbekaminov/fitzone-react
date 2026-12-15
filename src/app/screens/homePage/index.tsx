@@ -67,7 +67,7 @@ export default function HomePage() {
                   className="membership-card__action"
                   endIcon={<ArrowForward />}
                 >
-                  Join FitZone
+                  {member || authLoading ? 'Choose plan' : 'Join FitZone'}
                 </Button>
               </article>
             ))}

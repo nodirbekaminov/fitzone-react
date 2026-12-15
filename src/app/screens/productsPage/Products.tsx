@@ -1,3 +1,4 @@
+import { formatPrice } from '../../../lib/currency';
 import { FormEvent, useEffect, useState } from 'react';
 import { AddShoppingCart, FitnessCenter, Search } from '@mui/icons-material';
 import {
@@ -30,11 +31,6 @@ const collectionLabels: Record<ProductCollection, string> = {
 };
 
 const collections = Object.values(ProductCollection) as ProductCollection[];
-const priceFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'UZS',
-  maximumFractionDigits: 0,
-});
 
 export default function Products() {
   const { addItem } = useCart();
@@ -348,7 +344,7 @@ export default function Products() {
                       </Typography>
                     </Link>
                     <Typography className="fitzone-product-card__price">
-                      {priceFormatter.format(product.productPrice)}
+                      {formatPrice(product.productPrice)}
                     </Typography>
                     <Typography
                       className={

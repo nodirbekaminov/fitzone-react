@@ -1,3 +1,4 @@
+import { formatPrice } from '../../../lib/currency';
 import { useEffect, useState } from 'react';
 import { ArrowForward, FitnessCenter } from '@mui/icons-material';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
@@ -20,12 +21,6 @@ const collectionLabels: Record<ProductCollection, string> = {
   [ProductCollection.CLOTHING]: 'Clothing',
   [ProductCollection.OTHER]: 'Other',
 };
-
-const priceFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'UZS',
-  maximumFractionDigits: 0,
-});
 
 export default function NewProducts() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -155,7 +150,7 @@ export default function NewProducts() {
                             {product.productName}
                           </Typography>
                           <Typography className="new-product-card__price">
-                            {priceFormatter.format(product.productPrice)}
+                            {formatPrice(product.productPrice)}
                           </Typography>
                         </Stack>
                         <Typography className="new-product-card__stock">

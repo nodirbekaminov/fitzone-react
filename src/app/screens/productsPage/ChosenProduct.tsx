@@ -1,3 +1,4 @@
+import { formatPrice } from '../../../lib/currency';
 import { useEffect, useState } from 'react';
 import {
   ArrowBack,
@@ -33,12 +34,6 @@ const collectionLabels: Record<ProductCollection, string> = {
   [ProductCollection.CLOTHING]: 'Clothing',
   [ProductCollection.OTHER]: 'Other',
 };
-
-const priceFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'UZS',
-  maximumFractionDigits: 0,
-});
 
 export default function ChosenProduct() {
   const { productId } = useParams<{ productId: string }>();
@@ -181,7 +176,7 @@ export default function ChosenProduct() {
                 <span>{product.productViews} views</span>
               </Stack>
               <Typography className="chosen-product-price">
-                {priceFormatter.format(product.productPrice)}
+                {formatPrice(product.productPrice)}
               </Typography>
               <Typography className="chosen-product-description">
                 {product.productDesc ||

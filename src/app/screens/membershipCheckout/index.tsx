@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react';
-import { ArrowBack, LockOutlined } from '@mui/icons-material';
+import { ArrowBack } from '@mui/icons-material';
 import { Alert, Box, Button, Container, Typography } from '@mui/material';
 import { Link, useHistory, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { membershipPlans } from '../../../lib/data/memberships';
-import { savePendingMembership } from '../../../lib/data/pendingMembership';
+import {
+  clearPendingMembership,
+  savePendingMembership,
+} from '../../../lib/data/pendingMembership';
+import { formatPrice } from '../../../lib/currency';
+import { useMembership } from '../../context/useMembership';
 import '../../../css/membership-checkout.css';
 
 export default function MembershipCheckoutPage() {
@@ -12,8 +17,17 @@ export default function MembershipCheckoutPage() {
   const location = useLocation();
   const { member, loading } = useAuth();
   const [saved, setSaved] = useState(false);
+  const {
+    membership,
+    loading: membershipLoading,
+    error,
+    paying,
+    activate,
+    refresh,
+  } = useMembership(member?._id);
   const planId = new URLSearchParams(location.search).get('plan') || '';
   const plan = membershipPlans.find((candidate) => candidate.id === planId);
+  const alreadyActive = membership?.planId === plan?.id;
 
   useEffect(() => {
     if (loading) return;
@@ -34,9 +48,22 @@ export default function MembershipCheckoutPage() {
   }, [history, loading, member, plan]);
 
   useEffect(() => {
-    if (!member || !plan) return;
+    if (!member || !plan || membershipLoading) return;
+    if (alreadyActive) {
+      clearPendingMembership(member._id);
+      setSaved(false);
+      return;
+    }
     setSaved(Boolean(savePendingMembership(member._id, plan.id)));
-  }, [member, plan]);
+  }, [member, plan, membershipLoading, alreadyActive]);
+
+  const pay = async () => {
+    if (!member || !plan || membershipLoading || alreadyActive || paying) return;
+    if (await activate(plan.id)) {
+      clearPendingMembership(member._id);
+      setSaved(false);
+    }
+  };
 
   if (!plan || !member) return null;
 
@@ -68,24 +95,48 @@ export default function MembershipCheckoutPage() {
               </ul>
             </Box>
             <Typography className="membership-checkout__price">
-              <strong>${plan.price}</strong>
+              <strong>{formatPrice(plan.price)}</strong>
               <span>/ month</span>
             </Typography>
           </Box>
 
-          <Alert severity="info" icon={<LockOutlined />}>
-            {saved
-              ? 'Saved as payment pending in My Orders. Online payment is not set up yet; no payment will be taken.'
-              : 'This plan could not be saved in this browser. Online payment is not set up yet; no payment will be taken.'}
-          </Alert>
+          {membershipLoading ? (
+            <Typography role="status">Loading your membership…</Typography>
+          ) : membership ? (
+            <Alert severity={alreadyActive ? 'success' : 'info'}>
+              Your current plan: {membership.planName}. Valid until{' '}
+              {new Date(membership.expiresAt).toLocaleDateString('en-US')}.
+            </Alert>
+          ) : null}
+          <Typography className="membership-checkout__test-note">
+            Test payment — no money charged.
+          </Typography>
+          {error && (
+            <Alert
+              severity="error"
+              action={
+                <Button color="inherit" onClick={refresh} disabled={paying}>
+                  Retry
+                </Button>
+              }
+            >
+              {error}
+            </Alert>
+          )}
           <Button
             className="membership-checkout__pay-button"
             variant="contained"
-            disabled
+            disabled={paying || membershipLoading || alreadyActive || Boolean(error)}
+            onClick={pay}
+            aria-busy={paying}
           >
-            Payment is not available yet
+            {paying
+              ? 'Processing test payment…'
+              : alreadyActive
+                ? 'Plan already active'
+                : `Pay ${formatPrice(plan.price)} (test)`}
           </Button>
-          {saved && (
+          {(saved || membership) && (
             <Button component={Link} to="/orders?tab=membership" fullWidth>
               View in My Orders
             </Button>

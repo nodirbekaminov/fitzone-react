@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AccountCircle } from '@mui/icons-material';
 import { Box, Container, Stack, Tab, Typography } from '@mui/material';
 import TabContext from '@mui/lab/TabContext';
@@ -22,6 +22,14 @@ export default function OrdersPage() {
   );
   const [refreshKey, setRefreshKey] = useState(0);
   const { member, loading } = useAuth();
+
+  useEffect(() => {
+    setValue(
+      new URLSearchParams(location.search).get('tab') === 'membership'
+        ? 'MEMBERSHIP'
+        : 'PAUSE'
+    );
+  }, [location.key, location.search]);
 
   const handleOrderUpdated = (nextStatus?: OrderStatus) => {
     setRefreshKey((current) => current + 1);

@@ -1,9 +1,8 @@
-import { FormEvent, useState } from 'react';
+import { useState } from 'react';
 import {
   Close,
   FitnessCenter,
   Menu as MenuIcon,
-  Search,
 } from '@mui/icons-material';
 import {
   AppBar,
@@ -16,7 +15,6 @@ import {
   Menu,
   MenuItem,
   Stack,
-  TextField,
   Toolbar,
   Typography,
 } from '@mui/material';
@@ -34,21 +32,10 @@ const navigationItems = [
 ];
 
 export default function Navigation() {
-  const { member, logout } = useAuth();
+  const { member, loading, logout } = useAuth();
   const history = useHistory();
   const [accountAnchor, setAccountAnchor] = useState<HTMLElement | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchText, setSearchText] = useState('');
-
-  const submitSearch = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const query = searchText.trim();
-    if (!query) return;
-    history.push(`/products?search=${encodeURIComponent(query)}`);
-    setSearchOpen(false);
-    setMobileOpen(false);
-  };
 
   const signOut = async () => {
     setAccountAnchor(null);
@@ -88,13 +75,6 @@ export default function Navigation() {
           </Box>
 
           <Stack className="site-nav__actions" direction="row" alignItems="center">
-            <IconButton
-              aria-label={searchOpen ? 'Close search' : 'Open search'}
-              className="site-nav__icon-button"
-              onClick={() => setSearchOpen((open) => !open)}
-            >
-              <Search />
-            </IconButton>
             <Basket />
             {member ? (
               <>
@@ -125,10 +105,13 @@ export default function Navigation() {
                   <MenuItem component={Link} to="/orders" onClick={() => setAccountAnchor(null)}>
                     My orders
                   </MenuItem>
+                  <MenuItem component={Link} to="/orders?tab=membership" onClick={() => setAccountAnchor(null)}>
+                    My plan
+                  </MenuItem>
                   <MenuItem onClick={signOut}>Sign out</MenuItem>
                 </Menu>
               </>
-            ) : (
+            ) : !loading ? (
               <Stack className="site-nav__auth" direction="row">
                 <Button component={Link} to="/login" className="site-nav__login">
                   Log in
@@ -137,7 +120,7 @@ export default function Navigation() {
                   Join FitZone
                 </Button>
               </Stack>
-            )}
+            ) : null}
             <IconButton
               aria-label="Open navigation menu"
               className="site-nav__mobile-toggle"
@@ -147,22 +130,6 @@ export default function Navigation() {
             </IconButton>
           </Stack>
         </Toolbar>
-        {searchOpen && (
-          <Box component="form" className="site-nav__search" onSubmit={submitSearch}>
-            <TextField
-              autoFocus
-              fullWidth
-              size="small"
-              value={searchText}
-              onChange={(event) => setSearchText(event.target.value)}
-              placeholder="Search sports products"
-              inputProps={{ 'aria-label': 'Search sports products' }}
-            />
-            <Button type="submit" className="site-nav__search-submit">
-              Search
-            </Button>
-          </Box>
-        )}
       </Container>
       <Drawer
         anchor="right"
@@ -173,7 +140,7 @@ export default function Navigation() {
         <Stack className="site-nav__drawer-content">
           <Typography className="site-nav__drawer-title">FITZONE</Typography>
           {links}
-          {!member && (
+          {!member && !loading && (
             <>
               <NavLink to="/login" className="site-nav__link" onClick={() => setMobileOpen(false)}>
                 Log in
@@ -190,6 +157,9 @@ export default function Navigation() {
               </NavLink>
               <NavLink to="/orders" className="site-nav__link" onClick={() => setMobileOpen(false)}>
                 My orders
+              </NavLink>
+              <NavLink to="/orders?tab=membership" className="site-nav__link" onClick={() => setMobileOpen(false)}>
+                My plan
               </NavLink>
               <Button onClick={signOut} className="site-nav__drawer-signout">
                 Sign out

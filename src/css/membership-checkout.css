@@ -88,6 +88,12 @@
   text-align: center;
 }
 
+.membership-checkout__test-note.MuiTypography-root {
+  margin: 16px 0;
+  color: #69717b;
+  font-size: 14px;
+}
+
 .membership-checkout__help a {
   color: #5f7e1d;
   font-weight: 700;

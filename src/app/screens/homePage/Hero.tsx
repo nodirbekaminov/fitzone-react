@@ -1,10 +1,12 @@
 import { ArrowForward } from '@mui/icons-material';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
 const heroImagePriority = { fetchpriority: 'high' };
 
 export default function Hero() {
+  const { member, loading } = useAuth();
   return (
     <Box component="section" className="home-hero">
       <Container maxWidth="xl" className="home-hero__container">
@@ -21,16 +23,18 @@ export default function Hero() {
             A welcoming gym, expert coaches, and flexible memberships to help
             you build a routine that lasts.
           </Typography>
-          <Stack className="home-hero__actions" direction="row">
-            <Button
-              component={Link}
-              to="/signup"
-              className="home-hero__primary-action"
-              endIcon={<ArrowForward />}
-            >
-              Explore memberships
-            </Button>
-          </Stack>
+          {!member && !loading && (
+            <Stack className="home-hero__actions" direction="row">
+              <Button
+                component={Link}
+                to="/signup"
+                className="home-hero__primary-action"
+                endIcon={<ArrowForward />}
+              >
+                Explore memberships
+              </Button>
+            </Stack>
+          )}
           <Box
             className="home-hero__metrics"
             aria-label="FitZone gym highlights"

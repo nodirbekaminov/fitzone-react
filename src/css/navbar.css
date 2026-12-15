@@ -134,26 +134,6 @@
   color: #fff;
 }
 
-.site-nav__search {
-  display: flex;
-  gap: 12px;
-  padding: 0 0 16px;
-}
-
-.site-nav__search .MuiOutlinedInput-root {
-  background: #252a2f;
-  color: #fff;
-}
-
-.site-nav__search .MuiOutlinedInput-notchedOutline {
-  border-color: #4c545b;
-}
-
-.site-nav__search-submit.MuiButton-root {
-  color: #c4f156;
-  font-weight: 800;
-}
-
 .site-nav__drawer.MuiDrawer-paper {
   width: min(86vw, 360px);
   border-left: 1px solid #3d444d;

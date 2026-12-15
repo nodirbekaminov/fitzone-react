@@ -1,3 +1,4 @@
+import { formatPrice } from '../../../lib/currency';
 import { Add, Close, Remove, ShoppingBag } from '@mui/icons-material';
 import {
   Alert,
@@ -15,13 +16,6 @@ import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import OrderService from '../../services/OrderService';
 import { getProductImageUrl } from '../../services/ProductService';
-
-const formatPrice = (price: number) =>
-  new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'UZS',
-    maximumFractionDigits: 0,
-  }).format(price);
 
 export default function Basket() {
   const { member } = useAuth();
